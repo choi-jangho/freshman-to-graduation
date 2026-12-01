@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새내기에서 최종합격까지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- 프로필 카드 (학기·엔딩 화면에서만 보인다) -->
+    <aside class="hero-panel" id="hero-panel" hidden>
+      <canvas class="pixel hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-info">
+        <h2 class="hero-name" id="hero-name"></h2>
+        <dl class="hero-rows">
+          <dt>성향</dt><dd id="hero-trait"></dd>
+          <dt>학기</dt><dd id="hero-term"></dd>
+          <dt>학점</dt><dd id="hero-grade"></dd>
+          <dt>인맥</dt><dd id="hero-network"></dd>
+          <dt>체력</dt><dd id="hero-stamina"></dd>
+          <dt>스펙</dt><dd id="hero-spec"></dd>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- 타이틀 -->
+    <section class="screen" id="screen-title" hidden>
+      <div class="title-wrap">
+        <p class="eyebrow">텍스트 커리어 시뮬레이션</p>
+        <h1 class="game-title">새내기에서<br>최종합격까지</h1>
+        <p class="tagline">여덟 번의 학기, 스무 면 주사위, 그리고 당신의 선택.</p>
+        <div class="menu">
+          <button class="btn primary" id="btn-new">새로 시작</button>
+          <button class="btn" id="btn-continue" disabled>이어하기</button>
+          <button class="btn ghost" id="btn-shop">크레딧 상점</button>
+        </div>
+        <p class="gm-status" id="gm-status">GM 연결 확인 중…</p>
+      </div>
+    </section>
+
+    <!-- 시작 설정 -->
+    <section class="screen" id="screen-setup" hidden>
+      <h2 class="screen-heading">입학 원서</h2>
+      <label class="field">
+        <span class="field-label">이름 <small>(최대 10자)</small></span>
+        <input type="text" id="input-name" maxlength="10" autocomplete="off" placeholder="이름을 적어 주세요">
+      </label>
+      <p class="field-label">성향</p>
+      <div class="trait-grid" id="trait-grid"></div>
+      <div class="row-buttons">
+        <button class="btn ghost" id="btn-setup-back">뒤로</button>
+        <button class="btn primary" id="btn-start" disabled>입학하기</button>
+      </div>
+    </section>
+
+    <!-- 학기 -->
+    <section class="screen" id="screen-semester" hidden>
+      <header class="statbar" id="statbar"></header>
+      <div class="notice" id="notice" hidden></div>
+
+      <article class="event">
+        <p class="eyebrow" id="event-semester"></p>
+        <h2 class="event-title" id="event-title"></h2>
+        <p class="narrative" id="event-situation"></p>
+      </article>
+
+      <div class="choices" id="choices"></div>
+
+      <form class="free-input" id="free-form" hidden>
+        <label class="field-label" for="free-text">직접 행동 쓰기 <small>— GM이 판정할 스탯과 난이도를 정합니다</small></label>
+        <div class="free-row">
+          <textarea id="free-text" maxlength="100" rows="2" placeholder="예: 동아리 선배에게 족보를 부탁하고 같이 공부하자고 한다"></textarea>
+          <button class="btn primary" type="submit" id="free-submit">행동</button>
+        </div>
+        <p class="counter"><span id="free-count">0</span>/100</p>
+      </form>
+      <p class="gm-msg" id="gm-msg" hidden></p>
+
+      <div class="dice" id="dice" hidden>
+        <canvas class="pixel die" id="die" role="img" aria-label="주사위"></canvas>
+        <p class="dice-detail" id="dice-detail"></p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <p class="result-grade" id="result-grade"></p>
+        <p class="narrative" id="result-text"></p>
+        <p class="result-changes" id="result-changes"></p>
+      </div>
+
+      <div class="row-buttons end">
+        <button class="btn primary" id="btn-next" hidden>다음 학기</button>
+      </div>
+    </section>
+
+    <!-- 엔딩 -->
+    <section class="screen" id="screen-ending" hidden>
+      <p class="eyebrow">졸업식</p>
+      <h2 class="ending-name" id="ending-name"></h2>
+      <p class="ending-desc" id="ending-desc"></p>
+      <div class="final-stats" id="final-stats"></div>
+
+      <h3 class="sub-heading">회고록</h3>
+      <p class="narrative memoir" id="memoir"></p>
+
+      <h3 class="sub-heading">8학기 기록</h3>
+      <ol class="history" id="history"></ol>
+
+      <div class="row-buttons">
+        <button class="btn ghost" id="btn-more-memoir">회고록 더 받기</button>
+        <button class="btn primary" id="btn-restart">다시 하기</button>
+      </div>
+    </section>
+
+    <!-- 크레딧 상점 (목업) -->
+    <section class="screen" id="screen-shop" hidden>
+      <h2 class="screen-heading">크레딧 상점</h2>
+      <p class="credits">보유 크레딧 <strong>0</strong></p>
+      <div class="shop-grid">
+        <div class="shop-card">
+          <h3>자유 입력 패스</h3>
+          <p>이번 회차의 모든 학기에 직접 입력을 엽니다.</p>
+          <button class="btn buy">구매</button>
+        </div>
+        <div class="shop-card">
+          <h3>긴 회고록</h3>
+          <p>학기별 장면이 들어간 긴 회고록을 받습니다.</p>
+          <button class="btn buy">구매</button>
+        </div>
+        <div class="shop-card">
+          <h3>다른 선택이었다면</h3>
+          <p>특정 학기를 다른 행동으로 바꿨을 때의 이야기를 봅니다.</p>
+          <button class="btn buy">구매</button>
+        </div>
+      </div>
+      <div class="row-buttons">
+        <button class="btn ghost" id="btn-shop-back">뒤로</button>
+      </div>
+    </section>
+
+    <div class="load-error" id="load-error" hidden></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

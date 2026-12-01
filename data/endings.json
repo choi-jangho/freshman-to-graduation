@@ -1,0 +1,45 @@
+[
+  {
+    "id": "valedictorian",
+    "name": "수석 졸업",
+    "conditions": { "grade": 95 },
+    "desc": "졸업식 단상에 올라 학과 대표로 학위를 받았다"
+  },
+  {
+    "id": "corp_offer",
+    "name": "최종합격",
+    "conditions": { "spec": 63, "grade": 60 },
+    "desc": "쌓아 온 스펙이 마침내 합격 메일이 되었다"
+  },
+  {
+    "id": "startup",
+    "name": "창업가의 길",
+    "conditions": { "network": 70, "spec": 50 },
+    "desc": "동아리 동기들과 작은 회사를 차렸다"
+  },
+  {
+    "id": "grad_school",
+    "name": "대학원 진학",
+    "conditions": { "grade": 70, "spec": 50 },
+    "desc": "지도교수님의 연구실에서 공부를 이어 가기로 했다"
+  },
+  {
+    "id": "social_star",
+    "name": "캠퍼스 마당발",
+    "conditions": { "network": 70 },
+    "desc": "스펙은 아쉬웠지만, 어디를 가도 아는 얼굴이 반겨 준다"
+  },
+  {
+    "id": "burnout",
+    "name": "번아웃 졸업",
+    "conditions": {},
+    "max": { "stamina": 20 },
+    "desc": "졸업장은 받았지만, 일단은 좀 쉬어야겠다"
+  },
+  {
+    "id": "graduate",
+    "name": "무난한 졸업",
+    "conditions": {},
+    "desc": "특별하진 않았지만, 내 속도로 걸어온 8학기"
+  }
+]

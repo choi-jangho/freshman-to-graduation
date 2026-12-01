@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>픽셀 연출 미리보기</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { padding: 24px; }
+    h2 { font-size: 16px; margin: 24px 0 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 16px; }
+    figure { margin: 0; background: var(--surface); border-radius: 8px; padding: 10px; text-align: center; }
+    figcaption { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+    button { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <!-- 개발용: 프로필 초상화과 주사위 등급 연출을 한 화면에서 확인한다 (python -m http.server 3000 → /tools/pixel-preview.html) -->
+  <h2>프로필 초상화</h2>
+  <div class="row" id="heroes"></div>
+  <h2>주사위 (클릭하면 다시 굴림)</h2>
+  <div class="row" id="dice"></div>
+  <script type="module">
+    import { createHero } from '../js/hero.js';
+    import { createDice } from '../js/dice.js';
+
+    const S = (grade, network, stamina, spec) => ({ grade, network, stamina, spec });
+    const cases = [
+      ['기본 · 모범생', { trait: 'diligent', stats: S(50, 50, 60, 40) }],
+      ['기본 · 인싸', { trait: 'insider', stats: S(50, 50, 60, 40) }],
+      ['기본 · 체력왕', { trait: 'athlete', stats: S(50, 50, 60, 40) }],
+      ['기본 · 스펙러', { trait: 'specer', stats: S(50, 50, 60, 40) }],
+      ['지침', { trait: 'athlete', stats: S(50, 50, 20, 40) }],
+      ['번아웃', { trait: 'diligent', stats: S(45, 50, 10, 40), penaltyTurns: 2 }],
+      ['졸업', { trait: 'specer', stats: S(70, 72, 50, 70), ending: 'corp_offer' }],
+    ];
+    for (const [label, st] of cases) {
+      const fig = document.createElement('figure');
+      const cv = document.createElement('canvas');
+      cv.className = 'pixel';
+      fig.append(cv);
+      const cap = document.createElement('figcaption');
+      cap.textContent = label;
+      fig.append(cap);
+      document.getElementById('heroes').append(fig);
+      const hero = createHero(cv);
+      hero.set({ penaltyTurns: 0, ...st });
+      const btn = document.createElement('button');
+      btn.textContent = '반응';
+      const kinds = ['critical', 'success', 'failure', 'fumble'];
+      let k = 0;
+      btn.onclick = () => { btn.textContent = kinds[k]; hero.react(kinds[k]); k = (k + 1) % 4; };
+      fig.append(btn);
+    }
+    for (const [res, n] of [['critical', 20], ['success', 15], ['failure', 6], ['fumble', 1]]) {
+      const fig = document.createElement('figure');
+      const cv = document.createElement('canvas');
+      cv.className = 'pixel';
+      fig.append(cv);
+      const cap = document.createElement('figcaption');
+      cap.textContent = res;
+      fig.append(cap);
+      document.getElementById('dice').append(fig);
+      const d = createDice(cv);
+      d.roll(n, res, { instant: true });
+      cv.onclick = () => d.roll(n, res);
+    }
+  </script>
+</body>
+</html>

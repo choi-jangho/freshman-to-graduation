@@ -1,0 +1,11 @@
+{
+  "name": "freshman-to-final-offer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "새내기에서 최종합격까지 — 텍스트 커리어 시뮬레이션 시제품",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 3000 .",
+    "sim": "node tools/sim.js"
+  }
+}

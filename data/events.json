@@ -1,0 +1,664 @@
+[
+  {
+    "id": "s1_club_mt",
+    "semester": 1,
+    "title": "동아리 MT",
+    "situation": "중간고사 1주 전, 동아리 MT 공지가 떴다. 선배들은 신입생은 무조건 오라고 한다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "MT에 끝까지 참여한다", "stat": "network", "difficulty": "easy",
+        "cost": 10, "sideEffects": { "grade": -3 },
+        "summary": "시험을 미루고 MT에 끝까지 참여했다",
+        "text": {
+          "success": "새벽까지 이어진 게임에서 선배들과 부쩍 친해졌다. 돌아오는 버스에서 단톡방 초대가 세 개나 왔다.",
+          "failure": "분위기에 끼지 못하고 구석에서 휴대폰만 봤다. 시험 범위는 한 장도 넘기지 못했다."
+        }
+      },
+      {
+        "id": "b", "label": "MT는 빠지고 시험공부에 집중한다", "stat": "grade", "difficulty": "normal",
+        "summary": "MT 대신 시험공부를 택했다",
+        "text": {
+          "success": "텅 빈 도서관에서 진도를 끝까지 밀었다. 시험지를 받았을 때 낯선 문제가 없었다.",
+          "failure": "단톡방에 MT 사진이 계속 올라와 집중이 되지 않았다. 책장은 좀처럼 넘어가지 않았다."
+        }
+      },
+      {
+        "id": "c", "label": "MT 대신 교내 해커톤에 나간다", "stat": "spec", "difficulty": "hard",
+        "summary": "신입생인데 해커톤에 도전했다",
+        "text": {
+          "success": "밤새 붙잡은 코드가 마감 10분 전에 돌아갔다. 심사위원이 당신 팀의 이름을 불렀다.",
+          "failure": "아는 것이 너무 없었다. 선배 팀들의 화면만 구경하다 새벽 첫차를 탔다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s1_midterm",
+    "semester": 1,
+    "title": "첫 중간고사",
+    "situation": "대학 첫 중간고사가 다가온다. 고등학교 때와는 시험 범위도 방식도 전혀 다르다는 소문이 돈다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "전공 서적을 처음부터 끝까지 정독한다", "stat": "grade", "difficulty": "hard",
+        "summary": "전공 서적을 통째로 정독했다",
+        "text": {
+          "success": "교수님이 낸 응용 문제가 책 구석의 예제 그대로였다. 답안지를 빈틈없이 채웠다.",
+          "failure": "절반도 못 읽고 시험 날이 왔다. 처음 보는 용어가 시험지를 가득 채웠다."
+        }
+      },
+      {
+        "id": "b", "label": "적당히 공부하고 잠은 꼭 챙긴다", "stat": "stamina", "difficulty": "easy",
+        "summary": "무리하지 않고 잠을 챙겼다",
+        "text": {
+          "success": "매일 일곱 시간씩 잤다. 시험장에 들어설 때 머리가 맑았다.",
+          "failure": "잠자리에 누워도 불안해서 뒤척였다. 잠은 잤지만 개운하지 않았다."
+        }
+      },
+      {
+        "id": "c", "label": "과 선배에게 족보와 공부법을 묻는다", "stat": "network", "difficulty": "normal",
+        "summary": "선배에게 족보를 얻었다",
+        "text": {
+          "success": "선배는 족보와 함께 교수님이 좋아하는 답안 스타일까지 알려 주었다. 밥도 한 번 얻어먹었다.",
+          "failure": "선배는 \"그 교수님은 족보가 안 통해\"라며 웃었다. 어색한 인사만 남았다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s1_meeting",
+    "semester": 1,
+    "title": "새내기 미팅",
+    "situation": "과 동기가 다른 학교와의 미팅 자리를 만들었다. 인원이 한 명 모자란다며 당신을 끌어들인다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "분위기 메이커를 자처한다", "stat": "network", "difficulty": "hard",
+        "summary": "미팅 분위기를 주도했다",
+        "text": {
+          "success": "당신의 진행 덕에 자리는 늦게까지 이어졌다. 다음 날 단톡방에 당신 이름이 계속 오르내렸다.",
+          "failure": "준비한 게임이 연달아 썰렁하게 끝났다. 동기가 조용히 당신의 어깨를 두드렸다."
+        }
+      },
+      {
+        "id": "b", "label": "미팅 대신 헬스장에 등록한다", "stat": "stamina", "difficulty": "normal",
+        "summary": "미팅 대신 운동을 시작했다",
+        "text": {
+          "success": "첫 주의 근육통을 넘기고 나니 계단이 가벼워졌다. 몸이 먼저 달라졌다.",
+          "failure": "등록만 하고 세 번 나갔다. 회원권 카드가 지갑 속에서 잠들었다."
+        }
+      },
+      {
+        "id": "c", "label": "도서관에서 밀린 과제를 끝낸다", "stat": "grade", "difficulty": "easy",
+        "summary": "미팅 대신 과제를 끝냈다",
+        "text": {
+          "success": "조용한 금요일 밤, 밀린 과제 세 개를 모두 제출했다.",
+          "failure": "과제를 펼쳐 두고 미팅 후기만 들여다보았다. 하나도 끝내지 못했다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s2_final_exam",
+    "semester": 2,
+    "title": "기말고사",
+    "situation": "1학년 마지막 기말고사가 일주일 앞이다. 다섯 과목 시험이 사흘 안에 몰려 있다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "사흘 밤을 새워 전 과목 A+를 노린다", "stat": "grade", "difficulty": "hard",
+        "sideEffects": { "stamina": -5 },
+        "summary": "밤샘으로 전 과목 A+에 도전했다",
+        "text": {
+          "success": "마지막 시험지를 내고 나오자 해가 떠 있었다. 성적표에는 A+가 줄지어 찍혔다.",
+          "failure": "둘째 날 새벽, 책상에 엎드린 채 잠들었다. 눈을 떴을 때 시험 시작 20분 전이었다."
+        }
+      },
+      {
+        "id": "b", "label": "할 만큼만 하고 컨디션을 지킨다", "stat": "stamina", "difficulty": "easy",
+        "summary": "무리 없이 기말을 치렀다",
+        "text": {
+          "success": "평소 리듬을 지켰다. 방학을 맞는 몸이 가벼웠다.",
+          "failure": "마음 편히 하려 했지만 결국 막판에 조급해졌다. 잠을 설쳤다."
+        }
+      },
+      {
+        "id": "c", "label": "동기들과 스터디 그룹을 만든다", "stat": "network", "difficulty": "normal",
+        "summary": "기말 스터디 그룹을 만들었다",
+        "text": {
+          "success": "서로 모르는 부분을 채워 주며 밤늦게까지 문제를 풀었다. 시험이 끝나고 다 같이 치킨을 먹었다.",
+          "failure": "스터디는 첫날부터 수다방이 되었다. 공부도 친목도 어정쩡하게 끝났다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s2_vacation",
+    "semester": 2,
+    "title": "첫 방학 계획",
+    "situation": "1학년이 끝나고 두 달짜리 겨울방학이 시작됐다. 하고 싶은 것도, 해야 할 것 같은 것도 많다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "컴퓨터활용능력 자격증을 딴다", "stat": "spec", "difficulty": "normal",
+        "summary": "방학에 자격증을 땄다",
+        "text": {
+          "success": "학원과 기출문제를 오가며 한 달을 보냈다. 합격 문자가 왔다.",
+          "failure": "필기는 붙었지만 실기에서 시간이 모자랐다. 다음 회차를 기약했다."
+        }
+      },
+      {
+        "id": "b", "label": "고향 친구들과 실컷 어울린다", "stat": "network", "difficulty": "easy",
+        "summary": "고향 친구들과 방학을 보냈다",
+        "text": {
+          "success": "오랜만에 만난 친구들 사이에서 대학 이야기가 오갔다. 한 친구가 괜찮은 대외활동을 소개해 주었다.",
+          "failure": "약속은 번번이 미뤄졌다. 다들 각자의 방학을 보내고 있었다."
+        }
+      },
+      {
+        "id": "c", "label": "국토대장정에 참가한다", "stat": "stamina", "difficulty": "hard",
+        "summary": "국토대장정에 도전했다",
+        "text": {
+          "success": "발바닥 물집이 굳은살이 될 무렵 결승선을 밟았다. 이제 웬만한 일에는 지치지 않을 것 같았다.",
+          "failure": "닷새째 무릎이 버티지 못했다. 지원 차량에 오르는 마음이 무거웠다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s3_team_project",
+    "semester": 3,
+    "title": "전공 팀플",
+    "situation": "2학년 전공 수업에서 팀 프로젝트가 나왔다. 팀원 한 명은 첫 회의부터 연락이 되지 않는다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "내 파트 자료 조사를 꼼꼼히 한다", "stat": "grade", "difficulty": "normal",
+        "summary": "팀플 자료 조사를 꼼꼼히 했다",
+        "text": {
+          "success": "당신이 정리한 자료가 발표의 뼈대가 되었다. 교수님이 출처 정리를 칭찬했다.",
+          "failure": "열심히 모은 자료가 주제와 조금 어긋나 있었다. 발표 직전에 절반을 덜어냈다."
+        }
+      },
+      {
+        "id": "b", "label": "조장을 맡아 잠수한 팀원까지 끌고 간다", "stat": "network", "difficulty": "hard",
+        "summary": "팀플 조장을 맡았다",
+        "text": {
+          "success": "잠수한 팀원을 수업 끝나고 붙잡아 이야기했다. 그도 마지막 주에 자기 몫을 해냈고, 팀은 최고점을 받았다.",
+          "failure": "조율하느라 밤마다 메시지를 보냈지만 팀은 끝내 하나가 되지 못했다. 동료 평가가 박하게 나왔다."
+        }
+      },
+      {
+        "id": "c", "label": "내 몫만 하고 나머지 시간엔 쉰다", "stat": "stamina", "difficulty": "easy",
+        "summary": "팀플은 내 몫만 했다",
+        "text": {
+          "success": "선을 정하니 마음이 편했다. 주말마다 푹 쉬었다.",
+          "failure": "쉬려고 해도 단톡방 알림이 쉬지 않고 울렸다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s3_club_officer",
+    "semester": 3,
+    "title": "동아리 임원 제안",
+    "situation": "동아리 회장 선배가 다음 학기 임원을 맡아 달라고 한다. 일이 많다는 건 모두가 안다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "총무를 맡는다", "stat": "network", "difficulty": "normal",
+        "summary": "동아리 총무를 맡았다",
+        "text": {
+          "success": "행사를 몇 번 치르고 나니 동아리 안에 모르는 사람이 없어졌다.",
+          "failure": "회비 정산이 몇 번 꼬이면서 원성을 들었다."
+        }
+      },
+      {
+        "id": "b", "label": "동아리 공식 앱 개발을 직접 이끈다", "stat": "spec", "difficulty": "hard",
+        "summary": "동아리 앱 개발을 이끌었다",
+        "text": {
+          "success": "부원들이 매일 쓰는 앱이 당신 포트폴리오의 첫 줄이 되었다.",
+          "failure": "기능 욕심을 내다 출시일을 세 번 미뤘다. 앱은 끝내 베타에 머물렀다."
+        }
+      },
+      {
+        "id": "c", "label": "정중히 거절하고 학업에 집중한다", "stat": "grade", "difficulty": "easy",
+        "summary": "임원 제안을 거절하고 학업에 집중했다",
+        "text": {
+          "success": "남는 시간을 수업 복습에 썼다. 출석과 과제가 깔끔하게 채워졌다.",
+          "failure": "거절한 게 마음에 걸려 공부가 손에 잡히지 않았다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s4_leave",
+    "semester": 4,
+    "title": "휴학 고민",
+    "situation": "2학년 2학기, 주변에서 하나둘 휴학을 한다. 당신도 이대로 계속 다니는 게 맞는지 고민된다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "휴학 대신 생활 리듬부터 다시 세운다", "stat": "stamina", "difficulty": "normal",
+        "summary": "생활 리듬을 다시 세웠다",
+        "text": {
+          "success": "일찍 자고 일찍 일어나는 생활을 한 달 지켰다. 고민도 한결 가벼워졌다.",
+          "failure": "새벽까지 고민하는 밤이 이어졌다. 리듬은 쉽게 돌아오지 않았다."
+        }
+      },
+      {
+        "id": "b", "label": "휴학하고 스타트업 인턴에 뛰어든다", "stat": "spec", "difficulty": "hard",
+        "summary": "휴학하고 스타트업에서 일했다",
+        "text": {
+          "success": "작은 회사에서 기획부터 출시까지 다 해 봤다. 이력서에 쓸 이야기가 생겼다.",
+          "failure": "회사는 석 달 만에 문을 닫았다. 남은 건 밀린 급여 안내 문자뿐이었다."
+        }
+      },
+      {
+        "id": "c", "label": "그냥 다니면서 학점을 챙긴다", "stat": "grade", "difficulty": "easy",
+        "summary": "휴학 없이 학점을 챙겼다",
+        "text": {
+          "success": "흔들리지 않고 수업을 들었다. 성적표가 조용히 보답했다.",
+          "failure": "몸은 강의실에 있었지만 마음은 계속 다른 데 가 있었다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s4_exchange",
+    "semester": 4,
+    "title": "교환학생 공고",
+    "situation": "교환학생 모집 공고가 붙었다. 마감은 이번 주 금요일이다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "어학 성적까지 준비해 명문대에 지원한다", "stat": "spec", "difficulty": "hard",
+        "summary": "교환학생 지원서를 냈다",
+        "text": {
+          "success": "급하게 본 어학 시험이 기준을 넘겼다. 합격 메일에 낯선 도시 이름이 적혀 있었다.",
+          "failure": "어학 점수가 2점 모자랐다. 지원서는 접수조차 되지 않았다."
+        }
+      },
+      {
+        "id": "b", "label": "다녀온 선배에게 경험담을 묻는다", "stat": "network", "difficulty": "normal",
+        "summary": "교환학생 다녀온 선배와 이야기했다",
+        "text": {
+          "success": "선배는 밤늦게까지 이야기를 들려주고 지인들까지 소개해 주었다.",
+          "failure": "선배는 바쁘다며 블로그 링크 하나만 보내 주었다."
+        }
+      },
+      {
+        "id": "c", "label": "이번엔 넘기고 쉬어 간다", "stat": "stamina", "difficulty": "easy",
+        "summary": "교환학생은 다음으로 미뤘다",
+        "text": {
+          "success": "공고를 접어 두고 주말을 온전히 쉬었다.",
+          "failure": "쉬려 해도 '지원할 걸 그랬나' 하는 생각이 떠나지 않았다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s4_major",
+    "semester": 4,
+    "title": "전공 선택",
+    "situation": "세부 전공을 정해야 할 시기다. 인기 전공은 성적순으로 자른다는 소문이 돈다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "인기 전공 커트라인에 도전한다", "stat": "grade", "difficulty": "hard",
+        "summary": "인기 전공 커트라인에 도전했다",
+        "text": {
+          "success": "마지막 시험에서 점수를 끌어올려 커트라인을 넘겼다.",
+          "failure": "0.1점 차이로 밀렸다. 두 번째 지망으로 배정되었다."
+        }
+      },
+      {
+        "id": "b", "label": "자격증 과정이 연계된 취업 트랙 전공을 고른다", "stat": "spec", "difficulty": "normal",
+        "summary": "자격증 연계 취업 트랙을 골랐다",
+        "text": {
+          "success": "상담을 받고 계획서를 낸 끝에 복수전공이 승인되었다.",
+          "failure": "신청 기간을 하루 넘겼다. 다음 학기를 기다려야 했다."
+        }
+      },
+      {
+        "id": "c", "label": "친한 동기들과 같은 전공을 고른다", "stat": "network", "difficulty": "easy",
+        "summary": "동기들과 같은 전공을 골랐다",
+        "text": {
+          "success": "익숙한 얼굴들과 같은 강의실에 앉았다. 든든했다.",
+          "failure": "막상 들어가 보니 동기들은 다른 분반으로 흩어졌다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s5_contest",
+    "semester": 5,
+    "title": "공모전",
+    "situation": "3학년 1학기, 학교 게시판에 상금이 큰 공모전 포스터가 붙었다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "혼자서 아이디어 기획서를 낸다", "stat": "spec", "difficulty": "normal",
+        "summary": "공모전에 기획서를 냈다",
+        "text": {
+          "success": "기획서가 본선에 올랐다. 수상은 놓쳤지만 이력서에 한 줄이 생겼다.",
+          "failure": "마감 직전까지 다듬다 제출 시간을 놓쳤다."
+        }
+      },
+      {
+        "id": "b", "label": "타과 학생들을 모아 팀 대표를 맡는다", "stat": "network", "difficulty": "hard",
+        "summary": "공모전 팀을 꾸려 대표를 맡았다",
+        "text": {
+          "success": "디자인과, 경영학과 친구들과 함께 대상을 받았다. 시상식 사진 속 다섯 명이 웃고 있었다.",
+          "failure": "팀원들의 방향이 엇갈렸다. 제출은 했지만 서로 서먹해졌다."
+        }
+      },
+      {
+        "id": "c", "label": "구경만 하고 체력을 아낀다", "stat": "stamina", "difficulty": "easy",
+        "summary": "공모전은 구경만 했다",
+        "text": {
+          "success": "남들의 결과물을 보며 다음을 기약했다. 학기 초를 여유 있게 보냈다.",
+          "failure": "여유를 부리다 보니 오히려 생활이 늘어졌다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s5_ta",
+    "semester": 5,
+    "title": "학과 조교 제안",
+    "situation": "교수님이 학과 조교 자리를 제안했다. 장학금이 나오지만 시간은 꽤 뺏긴다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "조교를 맡아 전공 기초를 다시 다진다", "stat": "grade", "difficulty": "normal",
+        "summary": "조교를 하며 전공 기초를 다졌다",
+        "text": {
+          "success": "채점을 도우며 과목 내용이 머리에 박혔다. 교수님이 추천서를 써 주겠다고 했다.",
+          "failure": "실수로 성적 파일을 잘못 올려 한바탕 소동이 났다."
+        }
+      },
+      {
+        "id": "b", "label": "거절하고 온라인 실무 강의를 들어 수료증을 받는다", "stat": "spec", "difficulty": "easy",
+        "summary": "조교 대신 실무 강의 수료증을 받았다",
+        "text": {
+          "success": "강의 하나를 끝까지 완주했다. 수료증이 쌓였다.",
+          "failure": "결제만 하고 진도는 2강에서 멈췄다."
+        }
+      },
+      {
+        "id": "c", "label": "교수님을 따라 학회에 가서 연구자들과 인사를 나눈다", "stat": "network", "difficulty": "hard",
+        "summary": "학회에서 연구자들과 안면을 텄다",
+        "text": {
+          "success": "쉬는 시간마다 명함을 주고받았다. 업계 사람들의 연락처가 생겼다.",
+          "failure": "아무에게도 말을 걸지 못하고 발표만 듣다 돌아왔다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6_intern",
+    "semester": 6,
+    "title": "인턴 지원",
+    "situation": "3학년 2학기, 인턴 채용 공고가 쏟아진다. 경쟁률은 상상 이상이다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "대기업 인턴에 지원한다", "stat": "spec", "difficulty": "hard",
+        "summary": "대기업 인턴에 지원했다",
+        "text": {
+          "success": "서류, 코딩 테스트, 면접을 차례로 통과했다. 사원증을 목에 걸었다.",
+          "failure": "최종 면접에서 떨어졌다. 그래도 면접 경험은 남았다."
+        }
+      },
+      {
+        "id": "b", "label": "아는 선배 회사에 추천을 부탁한다", "stat": "network", "difficulty": "normal",
+        "summary": "선배 회사에 추천을 받았다",
+        "text": {
+          "success": "선배의 추천으로 작은 회사에서 실무를 경험했다.",
+          "failure": "선배 회사는 올해 인턴을 뽑지 않는다고 했다."
+        }
+      },
+      {
+        "id": "c", "label": "이번 학기는 쉬며 숨을 고른다", "stat": "stamina", "difficulty": "easy",
+        "summary": "인턴 대신 휴식을 택했다",
+        "text": {
+          "success": "한 학기 숨을 고르니 다음 걸음이 보였다.",
+          "failure": "남들의 합격 소식에 마음 편히 쉬지 못했다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6_cert",
+    "semester": 6,
+    "title": "자격증 시험",
+    "situation": "전공 관련 기사 자격증 시험이 학기 중에 잡혔다. 중간고사와 일주일 차이다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "자격증 시험에 집중한다", "stat": "spec", "difficulty": "normal",
+        "summary": "기사 자격증을 준비했다",
+        "text": {
+          "success": "필기와 실기를 한 번에 붙었다. 자격증 번호가 나왔다.",
+          "failure": "실기에서 아깝게 떨어졌다. 공부한 내용은 남았다."
+        }
+      },
+      {
+        "id": "b", "label": "자격증은 미루고 중간고사에 집중한다", "stat": "grade", "difficulty": "easy",
+        "summary": "자격증보다 중간고사를 챙겼다",
+        "text": {
+          "success": "한 과목씩 차분히 준비해 무난한 점수를 받았다.",
+          "failure": "미룬 자격증이 자꾸 생각나 집중이 흐트러졌다."
+        }
+      },
+      {
+        "id": "c", "label": "시험 기간에도 매일 아침 달리기를 지킨다", "stat": "stamina", "difficulty": "hard",
+        "summary": "시험 기간에도 운동을 지켰다",
+        "text": {
+          "success": "새벽 달리기를 하루도 거르지 않았다. 지쳐 가는 동기들 사이에서 혼자 쌩쌩했다.",
+          "failure": "사흘째 늦잠을 자고 루틴이 무너졌다. 몸만 더 무거워졌다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s7_capstone",
+    "semester": 7,
+    "title": "졸업작품",
+    "situation": "4학년 1학기, 졸업작품 팀이 꾸려졌다. 학기 말에는 외부 전시회도 열린다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "외부 전시에서 상을 노린다", "stat": "spec", "difficulty": "hard",
+        "summary": "졸업작품으로 전시 수상을 노렸다",
+        "text": {
+          "success": "전시장에서 현업자들이 작품 앞에 오래 머물렀다. 우수작 리본이 붙었다.",
+          "failure": "욕심낸 기능이 시연 중에 멈췄다. 관람객이 조용히 지나갔다."
+        }
+      },
+      {
+        "id": "b", "label": "교수님 요구사항을 충실히 맞춘다", "stat": "grade", "difficulty": "normal",
+        "summary": "졸업작품을 요구사항대로 완성했다",
+        "text": {
+          "success": "평가표의 항목을 하나씩 채웠다. 교수님이 고개를 끄덕였다.",
+          "failure": "중간 발표에서 방향을 크게 바꾸라는 피드백을 받았다."
+        }
+      },
+      {
+        "id": "c", "label": "팀 분위기를 챙긴다", "stat": "network", "difficulty": "easy",
+        "summary": "졸업작품 팀 분위기를 챙겼다",
+        "text": {
+          "success": "야식과 농담으로 팀을 버티게 했다. 다들 당신 덕분이라고 했다.",
+          "failure": "분위기를 띄우려다 마감 이야기를 꺼낼 타이밍을 놓쳤다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s7_field",
+    "semester": 7,
+    "title": "현장실습",
+    "situation": "학교와 연계된 회사에서 한 학기 현장실습 기회가 생겼다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "맡은 업무를 결과물로 남긴다", "stat": "spec", "difficulty": "normal",
+        "summary": "현장실습 결과물을 남겼다",
+        "text": {
+          "success": "실습 마지막 날, 당신이 만든 문서가 팀 표준이 되었다.",
+          "failure": "업무가 잡일 위주라 남길 게 별로 없었다."
+        }
+      },
+      {
+        "id": "b", "label": "팀원 모두와 커피챗을 잡는다", "stat": "network", "difficulty": "hard",
+        "summary": "현장실습에서 모두와 커피챗을 했다",
+        "text": {
+          "success": "부장님과도 커피를 마셨다. \"졸업하면 연락하라\"는 말을 들었다.",
+          "failure": "바쁜 팀원들에게 거절당하는 일이 이어졌다."
+        }
+      },
+      {
+        "id": "c", "label": "칼퇴하고 저녁엔 푹 쉰다", "stat": "stamina", "difficulty": "easy",
+        "summary": "현장실습 중 저녁은 푹 쉬었다",
+        "text": {
+          "success": "출퇴근 리듬이 몸에 익었다. 저녁마다 회복했다.",
+          "failure": "퇴근 후에도 업무 메시지가 계속 왔다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s7_study",
+    "semester": 7,
+    "title": "취업 스터디",
+    "situation": "취업 준비생들이 모인 스터디에 들어갔다. 매주 모의면접과 정보 공유가 있다.",
+    "freeInput": false,
+    "choices": [
+      {
+        "id": "a", "label": "모의면접에 꼬박꼬박 참여한다", "stat": "spec", "difficulty": "easy",
+        "summary": "모의면접에 꾸준히 참여했다",
+        "text": {
+          "success": "말문이 막히던 질문들에 답이 나오기 시작했다.",
+          "failure": "피드백이 쓰라려 둘째 주부터 빠졌다."
+        }
+      },
+      {
+        "id": "b", "label": "스터디원들과 채용 정보를 나눈다", "stat": "network", "difficulty": "normal",
+        "summary": "스터디원들과 채용 정보를 나눴다",
+        "text": {
+          "success": "누군가 공유한 채용 정보가 당신에게 딱 맞았다.",
+          "failure": "정보만 받고 나누지 않는다는 뒷말이 돌았다."
+        }
+      },
+      {
+        "id": "c", "label": "새벽 6시 운동 스터디까지 병행한다", "stat": "stamina", "difficulty": "hard",
+        "summary": "새벽 운동 스터디를 병행했다",
+        "text": {
+          "success": "새벽 공기를 마시며 하루를 시작했다. 긴 취업 준비를 버틸 체력이 생겼다.",
+          "failure": "새벽 기상이 일주일 만에 무너졌다. 하루 종일 졸렸다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s8_interview",
+    "semester": 8,
+    "title": "최종 면접",
+    "situation": "4학년 2학기, 가고 싶던 회사의 최종 면접 일정이 잡혔다. 이 면접 하나에 많은 것이 걸려 있다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "직무 포트폴리오로 PT 면접을 준비한다", "stat": "spec", "difficulty": "hard",
+        "summary": "포트폴리오 PT로 면접을 봤다",
+        "text": {
+          "success": "면접관이 당신의 프로젝트에 대해 계속 질문을 던졌다. 좋은 신호였다.",
+          "failure": "PT 도중 화면이 멈췄다. 준비한 것을 절반도 보여 주지 못했다."
+        }
+      },
+      {
+        "id": "b", "label": "현직 선배에게 모의면접을 부탁한다", "stat": "network", "difficulty": "normal",
+        "summary": "현직 선배와 모의면접을 했다",
+        "text": {
+          "success": "선배가 짚어 준 예상 질문이 실제 면접에 그대로 나왔다.",
+          "failure": "선배는 일정이 안 맞는다며 정중히 거절했다."
+        }
+      },
+      {
+        "id": "c", "label": "전날 푹 자고 컨디션을 챙긴다", "stat": "stamina", "difficulty": "easy",
+        "summary": "면접 전날 푹 잤다",
+        "text": {
+          "success": "맑은 정신으로 면접장에 들어섰다. 목소리가 떨리지 않았다.",
+          "failure": "긴장해서 새벽 세 시까지 잠들지 못했다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s8_thesis",
+    "semester": 8,
+    "title": "졸업 논문",
+    "situation": "졸업 논문 제출 마감이 다가온다. 지도교수님은 기준이 까다롭기로 유명하다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "우수 논문상을 노린다", "stat": "grade", "difficulty": "hard",
+        "summary": "우수 논문상에 도전했다",
+        "text": {
+          "success": "교수님이 처음으로 빨간 펜 자국 없이 원고를 돌려주었다. 우수 논문으로 뽑혔다.",
+          "failure": "실험 데이터가 기대와 반대로 나왔다. 마감 직전에 결론을 다시 썼다."
+        }
+      },
+      {
+        "id": "b", "label": "일정을 쪼개 무리 없이 쓴다", "stat": "stamina", "difficulty": "normal",
+        "summary": "졸업 논문을 무리 없이 썼다",
+        "text": {
+          "success": "하루 두 쪽씩 꾸준히 썼다. 마감 주에도 잠을 잤다.",
+          "failure": "계획은 세웠지만 결국 마지막 주에 몰아 쓰게 되었다."
+        }
+      },
+      {
+        "id": "c", "label": "논문을 포트폴리오용으로 요약한다", "stat": "spec", "difficulty": "easy",
+        "summary": "논문을 포트폴리오로 정리했다",
+        "text": {
+          "success": "한 장짜리 요약본이 지원서에 깔끔하게 들어갔다.",
+          "failure": "요약하려다 오히려 논문보다 길어졌다."
+        }
+      }
+    ]
+  },
+  {
+    "id": "s8_career",
+    "semester": 8,
+    "title": "진로 선택",
+    "situation": "졸업이 코앞이다. 동기들은 취업, 대학원, 창업으로 저마다 길을 정하고 있다.",
+    "freeInput": true,
+    "choices": [
+      {
+        "id": "a", "label": "동아리 동기들과 창업 팀을 꾸린다", "stat": "network", "difficulty": "hard",
+        "summary": "동기들과 창업 팀을 꾸렸다",
+        "text": {
+          "success": "밤새 쓴 사업계획서로 교내 창업 지원금을 따냈다. 작은 사무실 열쇠를 받았다.",
+          "failure": "팀원 두 명이 취업을 택하며 떠났다. 계획서는 서랍 속으로 들어갔다."
+        }
+      },
+      {
+        "id": "b", "label": "대학원 진학을 상담한다", "stat": "grade", "difficulty": "normal",
+        "summary": "대학원 진학을 상담했다",
+        "text": {
+          "success": "교수님이 연구실 자리를 제안했다. 성적표가 힘이 되었다.",
+          "failure": "상담은 했지만 확신이 서지 않았다."
+        }
+      },
+      {
+        "id": "c", "label": "채용 공고를 정리하고 지원서를 다듬는다", "stat": "spec", "difficulty": "easy",
+        "summary": "지원서를 다듬었다",
+        "text": {
+          "success": "지원서 열 개를 다듬어 보냈다. 서류 합격 문자가 몇 통 왔다.",
+          "failure": "공고만 정리하다 마감일을 몇 개 놓쳤다."
+        }
+      }
+    ]
+  }
+]

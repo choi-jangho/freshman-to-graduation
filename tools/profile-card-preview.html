@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>프로필 카드 시안</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121214; --surface: #1b1b1f; --line: #2f2f37;
+      --text: #e9e6df; --text-dim: #9d9a93; --accent: #e8b65a; --bad: #e57373;
+    }
+    body { margin: 0; padding: 28px; background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; }
+    h2 { font-size: 15px; margin: 0 0 12px; color: var(--text-dim); font-weight: 500; }
+    .grid { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 32px; }
+    .cap { font-size: 12px; color: var(--text-dim); margin: 6px 0 0; text-align: center; }
+    .btns { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+    .btns button { font: inherit; font-size: 11px; background: #232329; color: var(--text-dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+
+    /* ── 카드 ── */
+    .id-card {
+      position: relative;
+      width: 300px;
+      padding: 14px;
+      background: #15181e;
+      border: 1px solid #262a33;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .id-card::before { /* 여권 배경 무늬 */
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 5 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%23303644' stroke-width='1'/%3E%3Cpath d='M0 30 Q15 15 30 30 T60 30 T90 30 T120 30' fill='none' stroke='%23262b36' stroke-width='1'/%3E%3C/svg%3E");
+    }
+    .id-top { position: relative; display: flex; gap: 14px; align-items: flex-start; }
+    .portrait { flex: none; width: 72px; height: 72px; image-rendering: pixelated; display: block; }
+    .id-name { margin: 0 0 8px; font-family: 'Noto Serif KR', serif; font-size: 21px; line-height: 1.2; }
+    .id-rows { display: grid; grid-template-columns: 52px 1fr; row-gap: 3px; margin: 0; font-size: 13px; }
+    .id-rows dt { color: var(--text-dim); }
+    .id-rows dd { margin: 0; font-weight: 700; }
+    .id-rows dd.low { color: var(--bad); }
+  </style>
+</head>
+<body>
+  <!-- 시안: 게임 코드에는 아직 적용하지 않음 -->
+  <h2>프로필 카드 시안 — 왼쪽 패널 대체 (스탯 구간별 아이템 없음)</h2>
+  <div class="grid" id="cards"></div>
+
+  <script type="module">
+    const W = 24, H = 24, SCALE = 3;
+    const INK = '#141016';
+    const SKY = '#56707f', SKY_HI = '#6a8594', GRASS = '#4c7d4a', GRASS_HI = '#5f9259';
+    const SKIN = '#f0c39b', SKIN_SH = '#d39b74', SKIN_PALE = '#d4c3b5', SKIN_PALE_SH = '#b39f90';
+    const TRAITS = {
+      diligent: { name: '모범생', hair: '#2a2d44', hairHi: '#454a6b', top: '#3f5a8a', topDk: '#2e4267', fringe: [8, 8, 7, 7, 7, 6, 6, 6, 6, 7, 7, 8], long: false },
+      insider: { name: '인싸', hair: '#a8582c', hairHi: '#cf7a45', top: '#d8695a', topDk: '#a94c40', fringe: [8, 8, 7, 7, 8, 7, 7, 8, 7, 7, 8, 8], long: false, tuft: true },
+      athlete: { name: '체력왕', hair: '#2e221a', hairHi: '#4a382b', top: '#4f9a5f', topDk: '#387346', fringe: [7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7], long: false, band: true },
+      specer: { name: '스펙러', hair: '#3b2f55', hairHi: '#5b4a80', top: '#7a62b0', topDk: '#5a4785', fringe: [8, 8, 8, 7, 7, 7, 7, 7, 7, 8, 8, 8], long: true },
+    };
+
+    function drawPortrait(ctx, p, a = { dx: 0, dy: 0, t: 0 }) {
+      const T = TRAITS[p.trait];
+      const pale = p.mood === 'burnout';
+      const skin = pale ? SKIN_PALE : SKIN, sh = pale ? SKIN_PALE_SH : SKIN_SH;
+      ctx.clearRect(0, 0, W, H);
+      const bg = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      // 배경: 하늘 + 잔디
+      bg(0, 0, W, 17, SKY); bg(0, 3, W, 1, SKY_HI); bg(0, 17, W, 7, GRASS); bg(0, 17, W, 1, GRASS_HI);
+      const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a.dx, y + a.dy + 3, w, h); };
+      const box = (x, y, w, h, c) => { r(x, y, w, h, INK); r(x + 1, y + 1, w - 2, h - 2, c); };
+
+      // 어깨·옷
+      box(3, 16, 18, 10, T.top);
+      r(9, 16, 6, 2, T.topDk);
+      r(4, 19, 1, 5, T.topDk); r(19, 19, 1, 5, T.topDk);
+      // 목·머리
+      box(9, 13, 6, 4, skin); r(10, 15, 4, 1, sh);
+      box(6, 7, 3, 4, skin); box(15, 7, 3, 4, skin);   // 귀
+      box(7, 3, 10, 12, skin); r(8, 13, 8, 1, sh);
+      // 머리카락
+      if (T.tuft) { box(8, 0, 4, 3, T.hair); box(12, -1, 4, 4, T.hair); }
+      box(6, 1, 12, 6, T.hair);
+      if (T.tuft) { r(9, 1, 2, 1, T.hair); r(13, 1, 2, 1, T.hair); }
+      r(8, 2, 4, 1, T.hairHi);
+      T.fringe.forEach((b, i) => { r(6 + i, 6, 1, b - 5, T.hair); r(6 + i, b + 1, 1, 1, INK); });
+      if (T.long) { box(5, 5, 3, 9, T.hair); box(16, 5, 3, 9, T.hair); }
+      else { box(6, 5, 2, 4, T.hair); box(16, 5, 2, 4, T.hair); }
+      if (T.band) { r(6, 5, 12, 1, '#d94c4c'); }
+      // 얼굴
+      const closed = p.mood === 'tired' || p.mood === 'burnout' || (a.t % 3400) < 140;
+      for (const x of [9, 14]) { if (closed) r(x, 10, 1, 1, INK); else r(x, 9, 1, 2, INK); }
+      if (p.mood === 'tired') { r(9, 11, 1, 1, '#a07b93'); r(14, 11, 1, 1, '#a07b93'); }
+      if (p.mood === 'burnout') { r(8, 11, 2, 1, '#7d5d78'); r(14, 11, 2, 1, '#7d5d78'); }
+      if (a.react === 'good') { r(11, 12, 2, 1, INK); r(10, 11, 1, 1, INK); r(13, 11, 1, 1, INK); }
+      else if (a.react === 'bad' || p.mood === 'tired' || p.mood === 'burnout') { r(11, 12, 2, 1, INK); r(10, 13, 1, 1, INK); r(13, 13, 1, 1, INK); }
+      else r(11, 12, 2, 1, INK);
+      // 땀 (체력 30 이하 / 실패 반응)
+      if (p.mood === 'tired' || a.react === 'bad') { const y = 6 + Math.floor((a.t % 1200) / 300); r(19, y, 1, 1, '#9fd6f2'); r(18, y + 1, 2, 1, '#9fd6f2'); }
+      // 학사모 (졸업)
+      if (p.cap) { box(7, 0, 10, 3, '#3a3a52'); box(3, -1, 18, 3, '#3a3a52'); r(5, 0, 6, 1, '#5c5c7c'); r(19, 1, 1, 4, '#e8b65a'); }
+      // 대성공 별
+      if (a.stars) for (const [x, y] of a.stars) { ctx.fillStyle = '#fff6cf'; ctx.fillRect(x, y, 1, 1); ctx.fillStyle = '#f1d27a'; ctx.fillRect(x - 1, y, 1, 1); ctx.fillRect(x + 1, y, 1, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.fillRect(x, y + 1, 1, 1); }
+      // 액자 테두리
+      ctx.fillStyle = INK; ctx.fillRect(0, 0, W, 1); ctx.fillRect(0, H - 1, W, 1); ctx.fillRect(0, 0, 1, H); ctx.fillRect(W - 1, 0, 1, H);
+      ctx.fillStyle = '#c8c3b6'; ctx.fillRect(1, 1, W - 2, 1); ctx.fillRect(1, 1, 1, H - 2);
+      ctx.fillStyle = '#7d786d'; ctx.fillRect(1, H - 2, W - 2, 1); ctx.fillRect(W - 2, 1, 1, H - 2);
+    }
+
+    const gpa = (g) => Math.min(4.5, g * 0.045).toFixed(1);
+    const term = (s) => `${Math.ceil(s / 2)}학년 ${s % 2 ? 1 : 2}학기`;
+
+    function card(p) {
+      const T = TRAITS[p.trait];
+      const el = document.createElement('div');
+      const lowSta = p.stats.stamina <= 30;
+      el.innerHTML = `
+        <div class="id-card">
+          <div class="id-top">
+            <canvas class="portrait" width="${W}" height="${H}"></canvas>
+            <div>
+              <h3 class="id-name">${p.name}</h3>
+              <dl class="id-rows">
+                <dt>성향</dt><dd>${T.name}</dd>
+                <dt>학기</dt><dd>${p.cap ? '졸업' : term(p.semester)}</dd>
+                <dt>학점</dt><dd>${gpa(p.stats.grade)}</dd>
+                <dt>인맥</dt><dd>${p.stats.network}</dd>
+                <dt>체력</dt><dd class="${lowSta ? 'low' : ''}">${p.stats.stamina}</dd>
+                <dt>스펙</dt><dd>${p.stats.spec}</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <p class="cap">${p.label}</p>
+        <div class="btns"><button data-k="critical">대성공</button><button data-k="success">성공</button><button data-k="failure">실패</button><button data-k="fumble">대실패</button></div>`;
+      document.getElementById('cards').append(el);
+      const cv = el.querySelector('canvas');
+      const ctx = cv.getContext('2d');
+      let react = null;
+      el.querySelectorAll('button').forEach((b) => b.onclick = () => { react = { k: b.dataset.k, t0: performance.now() }; });
+      const loop = (now) => {
+        const a = { dx: 0, dy: 0, t: now };
+        if (react) {
+          const e = now - react.t0;
+          if (e > 900) react = null;
+          else if (react.k === 'critical' || react.k === 'success') {
+            a.dy = -Math.round(Math.sin(Math.min(1, e / 500) * Math.PI) * 2);
+            a.react = 'good';
+            if (react.k === 'critical' && Math.floor(e / 150) % 2 === 0) a.stars = [[3, 4], [20, 8], [4, 14]];
+          } else {
+            a.react = 'bad';
+            if (react.k === 'fumble' && e < 500) a.dx = Math.floor(e / 50) % 2 ? 1 : -1;
+          }
+        }
+        drawPortrait(ctx, p, a);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    const S = (grade, network, stamina, spec) => ({ grade, network, stamina, spec });
+    card({ label: '모범생 · 1학기 시작', name: '민지', trait: 'diligent', semester: 1, stats: S(60, 50, 70, 40) });
+    card({ label: '인싸 · 3학기', name: '서준', trait: 'insider', semester: 3, stats: S(48, 72, 55, 44) });
+    card({ label: '체력왕 · 체력 30 이하 (피로)', name: '하늘', trait: 'athlete', semester: 5, stats: S(52, 50, 24, 46), mood: 'tired' });
+    card({ label: '스펙러 · 번아웃 중', name: '지우', trait: 'specer', semester: 6, stats: S(41, 47, 10, 66), mood: 'burnout' });
+    card({ label: '졸업 (엔딩 화면)', name: '민지', trait: 'diligent', semester: 8, stats: S(68, 55, 40, 70), cap: true });
+  </script>
+</body>
+</html>
