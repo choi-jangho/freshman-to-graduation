@@ -3,7 +3,7 @@ import * as C from './config.js';
 import { createState, saveState, loadState, hasSave, clearState } from './state.js';
 import { loadJSON, pickEvent } from './events.js';
 import { rollD20, resolveAction, endSemester, determineEnding, gpa } from './rules.js';
-import { loadPrompts, checkGM, warmupGM, judge, requestMemoir, fallbackMemoir } from './gm.js';
+import { loadPrompts, checkGM, warmupGM, gmLabel, judge, requestMemoir, fallbackMemoir } from './gm.js';
 import * as UI from './ui.js';
 
 const { $ } = UI;
@@ -48,7 +48,7 @@ async function refreshGM() {
     el.innerHTML = `<span class="dot"></span>AI GM 오프라인 (${gm.reason}) — 선택지만으로 끝까지 진행할 수 있습니다`;
     return gm;
   }
-  const ready = `<span class="dot"></span>AI GM 연결됨 (${C.OLLAMA_MODEL}) — 1·4·8학기에 직접 행동을 쓸 수 있습니다`;
+  const ready = `<span class="dot"></span>AI GM 연결됨 (${gmLabel()}) — 1·4·8학기에 직접 행동을 쓸 수 있습니다`;
   let warmed = false;
   warmupGM().then((ok) => {
     warmed = true;
@@ -57,7 +57,7 @@ async function refreshGM() {
   });
   if (!warmed) {
     el.className = 'gm-status wait';
-    el.innerHTML = `<span class="dot"></span>AI GM 준비 중 (${C.OLLAMA_MODEL} 불러오는 중, 처음엔 30초쯤 걸립니다)`;
+    el.innerHTML = `<span class="dot"></span>AI GM 준비 중 (${gmLabel()} 불러오는 중, 처음엔 30초쯤 걸립니다)`;
   }
   return gm;
 }

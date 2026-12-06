@@ -25,8 +25,50 @@ async function fetchWithTimeout(url, options, ms) {
   }
 }
 
-/** Ollama 서버가 켜져 있고 설정한 모델이 있는지 확인 */
+// ───────── 실행 환경별 AI 백엔드
+// claude.ai 아티팩트: 보는 사람의 Claude(sample) / localhost: 로컬 Ollama / 그 외: AI 없음
+let backend = null;      // 'claude' | 'ollama' | 'none'
+let sample = null;       // claude.ai 아티팩트의 sample 함수
+let claudeBlocked = null; // 사용자가 Claude 사용을 거부했거나 쓸 수 없게 된 이유
+
+const isLocal = () => ['localhost', '127.0.0.1', ''].includes(location.hostname);
+
+async function waitForClaude(ms) {
+  const end = Date.now() + ms;
+  while (!(window.claude && typeof window.claude.use === 'function')) {
+    if (Date.now() > end) return null;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  return window.claude;
+}
+
+async function detectBackend() {
+  if (backend) return backend;
+  if (isLocal()) return (backend = 'ollama');
+  try {
+    const claude = await waitForClaude(1500);
+    sample = claude ? await claude.use('sample') : null;
+  } catch {
+    sample = null;
+  }
+  return (backend = sample ? 'claude' : 'none');
+}
+
+/** AI GM 표시 이름 (상태 줄에 쓴다) */
+export function gmLabel() {
+  return backend === 'claude' ? '내 Claude' : C.OLLAMA_MODEL;
+}
+
+/** AI GM을 쓸 수 있는지 확인 */
 export async function checkGM() {
+  const b = await detectBackend();
+  if (b === 'claude') return claudeBlocked ? { online: false, reason: claudeBlocked } : { online: true };
+  if (b === 'none') return { online: false, reason: '이 주소에선 AI GM을 쓸 수 없음 — claude.ai 링크에서 플레이하세요' };
+  return checkOllama();
+}
+
+/** Ollama 서버가 켜져 있고 설정한 모델이 있는지 확인 */
+async function checkOllama() {
   try {
     const res = await fetchWithTimeout(`${C.OLLAMA_URL}/api/tags`, {}, C.GM_CHECK_TIMEOUT_MS);
     if (!res.ok) return { online: false, reason: '서버 응답 없음' };
@@ -48,6 +90,7 @@ let warmup = null;
  * 반환: 성공 여부 (실패하면 다음 호출 때 다시 시도)
  */
 export function warmupGM() {
+  if (backend === 'claude') return Promise.resolve(true); // 예열이 필요 없다
   if (!warmup) {
     warmup = fetchWithTimeout(`${C.OLLAMA_URL}/api/chat`, {
       method: 'POST',
@@ -72,6 +115,7 @@ export function warmupGM() {
  */
 async function callOnce(state, system, user) {
   if (state.aiCalls >= C.MAX_AI_CALLS_PER_RUN) return { kind: 'down' };
+  if (backend === 'claude') return callClaude(state, system, user);
   if (!(await warmupGM())) return { kind: 'down' };
   state.aiCalls += 1;
   let res;
@@ -101,6 +145,36 @@ async function callOnce(state, system, user) {
     return { kind: 'ok', data: JSON.parse(body.message.content) };
   } catch {
     return { kind: 'bad' };
+  }
+}
+
+/** 응답 글에서 첫 JSON 객체를 꺼낸다 (코드 블록이나 앞뒤 설명이 붙어 와도 된다) */
+function extractJSON(text) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new Error('no json');
+  return JSON.parse(text.slice(start, end + 1));
+}
+
+/** claude.ai 아티팩트에서 보는 사람의 Claude로 한 번 호출 (반환 형식은 callOnce와 같다) */
+async function callClaude(state, system, user) {
+  if (!sample || claudeBlocked) return { kind: 'down' };
+  state.aiCalls += 1;
+  const input = `${system}\n\n## 입력 (JSON)\n${JSON.stringify(user)}\n\n위 지시에 맞는 JSON 객체 하나만 출력하라. 다른 말이나 코드 블록 표시는 쓰지 않는다.`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), C.AI_TIMEOUT_MS);
+  try {
+    const { text } = await sample(input, { signal: ctrl.signal, cache: false });
+    try {
+      return { kind: 'ok', data: extractJSON(text || '') };
+    } catch {
+      return { kind: 'bad' };
+    }
+  } catch (e) {
+    if (e && e.code === 'not_granted') claudeBlocked = 'Claude 사용이 허용되지 않음';
+    return { kind: 'down' };
+  } finally {
+    clearTimeout(timer);
   }
 }
 

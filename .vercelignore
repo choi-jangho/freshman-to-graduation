@@ -1,0 +1,14 @@
+# 웹 배포에 필요 없는 파일 제외 (게임 실행엔 index.html, css, js, data, prompts만 필요)
+ollama/
+freshman-to-graduation/
+새내기부터 졸업까지(프로젝트 관리 과제)/
+tools/
+.claude/
+*.zip
+*.docx
+*.pdf
+*.png
+*.bat
+README.md
+package.json
+.env*

@@ -6,3 +6,6 @@ ollama/
 .claude/settings.local.json
 node_modules/
 새내기부터 졸업까지(프로젝트 관리 과제)/
+
+.vercel
+.env*
